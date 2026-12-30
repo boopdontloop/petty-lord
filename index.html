@@ -220,13 +220,16 @@ body:not(:has(nav)){padding-bottom:env(safe-area-inset-bottom)}
 .pa-notes{position:fixed;z-index:85;left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));margin:0 auto;max-width:480px;display:grid;gap:10px;pointer-events:none}
 .pa-note{position:relative;pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;padding:10px 12px;background:#2a2019;color:#f8f1df;font-size:18px;line-height:1.25;box-shadow:0 0 0 2px #d9a432}
 .pa-note p{margin:0;flex:1 1 200px}.pa-note button{flex:none;min-height:44px}
-.pa-news{width:min(440px,calc(100vw - 32px));max-height:80vh;overflow:auto;padding:16px 18px;border:4px solid #2a2019;background:#efe5cd;color:#2a2019}.pa-news::backdrop{background:#1b2440cc}
-.pa-news h2{margin:0 0 8px}.pa-news ul{margin:0 0 14px;padding-left:22px}.pa-news li{margin:6px 0;font-size:19px;line-height:1.25}.pa-news button{width:100%;min-height:48px}
+.pa-news,.pa-log{width:min(440px,calc(100vw - 32px));max-height:80vh;overflow:auto;padding:16px 18px;border:4px solid #2a2019;background:#efe5cd;color:#2a2019}.pa-news::backdrop,.pa-log::backdrop{background:#1b2440cc}
+.pa-news h2,.pa-log h2{margin:0 0 8px}.pa-news ul,.pa-log ul{margin:0 0 14px;padding-left:22px}.pa-news li,.pa-log li{margin:6px 0;font-size:19px;line-height:1.25}.pa-news button,.pa-log button{width:100%;min-height:48px}
 /* an update on its way: a bar that runs along the bottom of the note */
 .pa-busy{padding-bottom:18px}.pa-busy::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:30%;background:#d9a432;animation:pa-run 1.4s ease-in-out infinite alternate}
 @keyframes pa-run{to{left:70%}}
 @media (prefers-reduced-motion:reduce){.pa-busy::after{animation:none;width:100%}}
 .pa-note:has(.go) p{flex-basis:100%}
+/* past updates: the list scrolls and Close stays in view */
+.pa-log{padding-bottom:0}.pa-log h2:focus{outline:none}.pa-log h3{margin:0;padding-top:12px;border-top:3px solid #cdbf96;font-size:18px;line-height:1.25}.pa-log h3 small{display:block;font-size:16px;font-weight:400}
+.pa-log>button{position:sticky;bottom:0;box-shadow:0 0 0 12px #efe5cd;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -2984,7 +2987,7 @@ The bishops met in London and ruled that every priest must send away his wife by
 </script>
 <script>// Only for the home screen version: saves the game on the phone, and says how to add it to the home screen.
 (() => {
-  const SOUNDS = {"sound/amb-birds.wav": "8eeabefcba09", "sound/amb-crowd.wav": "9a94d64942a5", "sound/amb-fire.wav": "5f73e868c3a5", "sound/amb-sea.wav": "a9b042c78322", "sound/amb-wind.wav": "b06d9f293537", "sound/autumn.mp3": "1705b2c7c712", "sound/baldwin.mp3": "89ef9e9722c0", "sound/battle.mp3": "860b5cb30423", "sound/boss.mp3": "9f29d8b36336", "sound/camp.mp3": "1d46a5d4ad5b", "sound/champion.mp3": "01d8b44c2689", "sound/chant.mp3": "615d8a8a4442", "sound/crown.mp3": "3fb15ebdde5b", "sound/dread.mp3": "a9e9f7853a0a", "sound/duel.mp3": "d111c7e2d714", "sound/evil.mp3": "06ac30b2ede8", "sound/fair.mp3": "2b5512b5cd2a", "sound/feast.mp3": "008f90f8daf2", "sound/field.mp3": "7ec023b3807e", "sound/home.mp3": "bcca2e028ecd", "sound/joust.mp3": "a41bcc1b103d", "sound/last.mp3": "e10d80508a5e", "sound/lost.mp3": "a66f72002844", "sound/meet.mp3": "238c4e140f8a", "sound/plot.mp3": "80bf60f85969", "sound/richard.mp3": "6156cbe3614d", "sound/road.mp3": "e8f6084460f8", "sound/saladin.mp3": "e588b7cdc37b", "sound/sfx.wav": "44482983ba43", "sound/slain.mp3": "8b75a845c7a7", "sound/spring.mp3": "def07848fd86", "sound/summer.mp3": "1ed862a20ccf", "sound/sun.mp3": "3845e64800e0", "sound/title.mp3": "6e0a454c1d77", "sound/vista.mp3": "dc2591925467", "sound/winter.mp3": "04c4e7ff3a44", "sound/won.mp3": "ab245aabd6dd"}, NEWS = [{"id": 2, "lines": ["Sandbox tab (cheat starts): try a great feast, raising your heir, a murder or an agent at once", "Sandbox tab: dice, wrestling and haggling are the first of 15 games to practise", "The game now tells you when it is updating, and asks first if you are playing"]}, {"id": 1, "lines": ["Give a great feast (8s to \u00a33): choose the dishes, 3 or 4 guests, and who sits beside whom", "Raise your heir at 10, 12, 14 and 16 (9 virtues, 9 flaws), and find a killer in your own hall", "New games: dice for 1s to \u00a31 10s a game, wrestling at the fair, and haggling with merchants", "Under Intrigue: up to 3 agents in rival houses, for 2s 6d to 10s each, to steal letters or spread lies"]}], icon = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const SOUNDS = {"sound/amb-birds.wav": "8eeabefcba09", "sound/amb-crowd.wav": "9a94d64942a5", "sound/amb-fire.wav": "5f73e868c3a5", "sound/amb-sea.wav": "a9b042c78322", "sound/amb-wind.wav": "b06d9f293537", "sound/autumn.mp3": "1705b2c7c712", "sound/baldwin.mp3": "89ef9e9722c0", "sound/battle.mp3": "860b5cb30423", "sound/boss.mp3": "9f29d8b36336", "sound/camp.mp3": "1d46a5d4ad5b", "sound/champion.mp3": "01d8b44c2689", "sound/chant.mp3": "615d8a8a4442", "sound/crown.mp3": "3fb15ebdde5b", "sound/dread.mp3": "a9e9f7853a0a", "sound/duel.mp3": "d111c7e2d714", "sound/evil.mp3": "06ac30b2ede8", "sound/fair.mp3": "2b5512b5cd2a", "sound/feast.mp3": "008f90f8daf2", "sound/field.mp3": "7ec023b3807e", "sound/home.mp3": "bcca2e028ecd", "sound/joust.mp3": "a41bcc1b103d", "sound/last.mp3": "e10d80508a5e", "sound/lost.mp3": "a66f72002844", "sound/meet.mp3": "238c4e140f8a", "sound/plot.mp3": "80bf60f85969", "sound/richard.mp3": "6156cbe3614d", "sound/road.mp3": "e8f6084460f8", "sound/saladin.mp3": "e588b7cdc37b", "sound/sfx.wav": "44482983ba43", "sound/slain.mp3": "8b75a845c7a7", "sound/spring.mp3": "def07848fd86", "sound/summer.mp3": "1ed862a20ccf", "sound/sun.mp3": "3845e64800e0", "sound/title.mp3": "6e0a454c1d77", "sound/vista.mp3": "dc2591925467", "sound/winter.mp3": "04c4e7ff3a44", "sound/won.mp3": "ab245aabd6dd"}, NEWS = [{"id": 3, "at": "2026-12-30T08:03Z", "lines": ["Past updates: every update with its date, time and notes, on the start screen and under Menu"]}, {"id": 2, "at": "2026-12-30T07:50Z", "lines": ["Sandbox tab (cheat starts): try a great feast, raising your heir, a murder or an agent at once", "Sandbox tab: dice, wrestling and haggling are the first of 15 games to practise", "The game now tells you when it is updating, and asks first if you are playing"]}, {"id": 1, "at": "2026-12-30T07:32Z", "lines": ["Give a great feast (8s to \u00a33): choose the dishes, 3 or 4 guests, and who sits beside whom", "Raise your heir at 10, 12, 14 and 16 (9 virtues, 9 flaws), and find a killer in your own hall", "New games: dice for 1s to \u00a31 10s a game, wrestling at the fair, and haggling with merchants", "Under Intrigue: up to 3 agents in rival houses, for 2s 6d to 10s each, to steal letters or spread lies"]}, {"id": 0, "at": "2026-12-28T08:38Z", "lines": ["Opens faster: the words and buttons come first, and the picture right after them"]}, {"id": -1, "at": "2026-12-28T08:09Z", "lines": ["The first iPhone version: play from an icon on your home screen, also without a connection"]}], icon = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
   // Notes at the top of the screen. There can be two, one below the other: one about an update (kind 'up') and one about anything else. A new note takes the place of the old one of its kind.
   const notes = document.createElement('div'), shown = {}; notes.className = 'pa-notes'; document.body.append(notes);
@@ -3007,6 +3010,22 @@ The bishops met in London and ruled that every priest must send away his wife by
     b.addEventListener('click', () => { keep(); d.close(); }); d.addEventListener('close', () => { keep(); d.remove(); });
     d.append(h, ul, b); document.body.append(d); d.showModal();
   }
+
+  // Past updates: a button on the start screen and in the menu opens the whole list, with the time of publishing as the player's own clock shows it.
+  function log() {
+    const el = (t, text) => { const e = document.createElement(t); if (text) e.textContent = text; return e; }, d = el('dialog'), h = el('h2', 'Past updates'), b = el('button', 'Close');
+    d.className = 'pa-log'; h.id = 'pa-log'; d.setAttribute('aria-labelledby', h.id); h.tabIndex = -1; h.autofocus = true; d.append(h); // the heading takes the focus, so that a long list opens at its top
+    for (const n of NEWS) {
+      const t = el('time', new Date(n.at).toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })), top = el('h3'), ul = el('ul'); t.dateTime = n.at; top.append(t);
+      if (n === NEWS[0]) top.append(el('small', 'The version you have now')); ul.append(...n.lines.map(x => el('li', x))); d.append(top, ul);
+    }
+    b.addEventListener('click', () => d.close()); d.addEventListener('close', () => d.remove()); d.append(b); document.body.append(d); d.showModal();
+  }
+  const app = document.getElementById('app'), offer = () => { // the game writes the whole page anew each time
+    const at = app.querySelector('.start .tools') || app.querySelector('[data-a=copy]')?.parentNode; if (!at || at.querySelector('.pa-past')) return;
+    const b = document.createElement('button'); b.className = at.matches('.tools') ? 'pa-past' : 'pa-past plain'; b.textContent = 'Past updates'; b.addEventListener('click', log); at.append(b);
+  };
+  if (NEWS.length) { new MutationObserver(offer).observe(app, { childList: true }); offer(); }
   if (!('serviceWorker' in navigator)) return;
 
   // An update is put in place by itself, but only before the first tap, so that it never interrupts a game. Somebody who is playing is asked.
